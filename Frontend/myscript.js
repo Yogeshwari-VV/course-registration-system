@@ -1,34 +1,43 @@
-function showCourses(){
-fetch("https://course-registration-system-1-42uf.onrender.com/courses") //API endpoint
-  .then((response) => response.json())
-  .then((courses) =>{
-    const dataTable = document.getElementById("coursetable");
-    courses.forEach(course => {
-      var row = `<tr>
-      <td>${course.courseId}</td>
-      <td>${course.courseName}</td>
-      <td>${course.trainer}</td>
-      <td>${course.durationInWeeks}</td>
-      </tr>`
 
-      dataTable.innerHTML += row;
-    });
-  });
-}
+const API_URL = "https://course-registration-system-1-42uf.onrender.com";
 
-function showEnrolledStudents(){
-fetch("https://course-registration-system-1-42uf.onrender.com/courses") //API endpoint
-    .then((response) => response.json()) //http repsonse into json object
-    .then((students) =>{
-      const dataTable = document.getElementById("enrolledtable");
-      students.forEach(student => {
-        var row = `<tr>
-        <td>${student.name}</td>
-        <td>${student.emailId}</td>
-        <td>${student.courseName}</td>
-        </tr>`
+function showCourses() {
+  fetch(`${API_URL}/courses`)
+    .then((response) => response.json())
+    .then((courses) => {
+      const dataTable = document.getElementById("coursetable");
+      dataTable.innerHTML = "";
+
+      courses.forEach(course => {
+        const row = `<tr>
+          <td>${course.courseId}</td>
+          <td>${course.courseName}</td>
+          <td>${course.trainer}</td>
+          <td>${course.durationInWeeks}</td>
+        </tr>`;
 
         dataTable.innerHTML += row;
       });
-    });
+    })
+    .catch(error => console.error("Error loading courses:", error));
+}
+
+function showEnrolledStudents() {
+  fetch(`${API_URL}/courses/enrolled`)
+    .then((response) => response.json())
+    .then((students) => {
+      const dataTable = document.getElementById("enrolledtable");
+      dataTable.innerHTML = "";
+
+      students.forEach(student => {
+        const row = `<tr>
+          <td>${student.name}</td>
+          <td>${student.emailId}</td>
+          <td>${student.courseName}</td>
+        </tr>`;
+
+        dataTable.innerHTML += row;
+      });
+    })
+    .catch(error => console.error("Error loading enrolled students:", error));
 }
