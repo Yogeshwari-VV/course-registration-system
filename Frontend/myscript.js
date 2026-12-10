@@ -1,5 +1,5 @@
 function showCourses(){
-  fetch("http://localhost:8080/courses") //API endpoint
+fetch("https://course-registration-system-1-42uf.onrender.com/courses") //API endpoint
   .then((response) => response.json())
   .then((courses) =>{
     const dataTable = document.getElementById("coursetable");
@@ -17,7 +17,7 @@ function showCourses(){
 }
 
 function showEnrolledStudents(){
-    fetch("http://localhost:8080/courses/enrolled") //API endpoint
+fetch("https://course-registration-system-1-42uf.onrender.com/courses") //API endpoint
     .then((response) => response.json()) //http repsonse into json object
     .then((students) =>{
       const dataTable = document.getElementById("enrolledtable");
